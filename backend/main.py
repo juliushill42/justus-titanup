@@ -1,6 +1,6 @@
 # JustUs AI — FastAPI Backend
 # Julius Cameron Hill | JCH-2026 | Titan Universal AI LLC
-from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Query, Header, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from datetime import datetime, timedelta
@@ -133,6 +133,16 @@ def login(body: LoginBody):
     token = make_token()
     sessions[token] = body.email
     return {"token": token, "email": body.email, "name": user.get("name", "")}
+
+@app.get("/auth/me")
+def auth_me(authorization: Optional[str] = Header(None)):
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Authentication required")
+    token = authorization[7:].strip()
+    user = get_user_by_token(token)
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid or expired session")
+    return {"email": user["email"], "name": user.get("name", "")}
 
 # ── Chat ──────────────────────────────────────────────────
 CHAT_RESPONSES = {

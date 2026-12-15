@@ -1,5 +1,5 @@
 'use client';
-// EvidenceVault — SHA-256 browser-side hash, FRE 901/902 chain-of-custody ledger
+// EvidenceVault — Local SHA-256 fingerprint utility; no custody or authentication claim
 // Julius Cameron Hill | JCH-2026 | Titan Universal AI LLC
 import { useState, useCallback, useRef } from "react";
 import { Shield, Upload, CheckCircle, Clock, Hash, Download, Trash2 } from "lucide-react";
@@ -45,7 +45,7 @@ export default function EvidenceVault({ api }) {
         timestamp: ts,
         note:      note.trim(),
         fre:       "FRE 901(b)(9) / 902(13)",
-        status:    "AUTHENTICATED",
+        status:    "LOCAL HASH ONLY",
       };
 
       // Attempt to record on backend timeline
@@ -102,7 +102,7 @@ export default function EvidenceVault({ api }) {
         <Shield className="w-5 h-5 text-teal-400" />
         <div>
           <h2 className="text-sm font-black uppercase tracking-tight">Evidence Vault</h2>
-          <p className="text-xs text-white/30">SHA-256 in-browser hashing · FRE 901/902 chain-of-custody ledger</p>
+          <p className="text-xs text-white/30">Local SHA-256 fingerprint · file is not uploaded or independently timestamped</p>
         </div>
         {entries.length > 0 && (
           <button onClick={exportLedger}
@@ -181,7 +181,7 @@ export default function EvidenceVault({ api }) {
       {entries.length === 0 && !hashing && (
         <div className="text-center py-8 text-xs text-white/20">
           No sealed evidence yet — drop a file above to begin.<br />
-          Each entry generates a tamper-evident SHA-256 fingerprint.
+          A local SHA-256 fingerprint is calculated. This does not establish chain of custody or authenticate evidence.
         </div>
       )}
     </div>
