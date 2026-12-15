@@ -96,13 +96,7 @@ export default function JustUs() {
       if (data.token) localStorage.setItem("justus_token", data.token);
       setAuthed(true);
     } catch {
-      // Graceful fallback — allow entry if fields are populated
-      if (authForm.email && authForm.password) {
-        localStorage.setItem("justus_token", "local_session");
-        setAuthed(true);
-      } else {
-        setAuthErr("Enter email and password to continue.");
-      }
+      setAuthErr("Authentication service unavailable. Your session was not created.");
     } finally {
       setAuthLoading(false);
     }
