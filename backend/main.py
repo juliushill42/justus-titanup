@@ -134,6 +134,16 @@ def login(body: LoginBody):
     sessions[token] = body.email
     return {"token": token, "email": body.email, "name": user.get("name", "")}
 
+@app.get("/auth/me")
+def auth_me(authorization: Optional[str] = None):
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Authentication required")
+    token = authorization[7:].strip()
+    user = get_user_by_token(token)
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid or expired session")
+    return {"email": user["email"], "name": user.get("name", "")}
+
 # ── Chat ──────────────────────────────────────────────────
 CHAT_RESPONSES = {
     "miranda":     "Miranda Rights (5th Amendment): You have the right to remain silent. Anything you say can be used against you. You have the right to an attorney. If you cannot afford one, one will be appointed for you.",
