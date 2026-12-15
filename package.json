@@ -3,10 +3,15 @@
   "version": "3.0.0",
   "private": true,
   "scripts": {
-    "build": "cd frontend && npm install --legacy-peer-deps && npm run build",
+    "build": "cd frontend && npm ci --legacy-peer-deps && npm run build",
     "dev": "cd frontend && npm run dev"
   },
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
+  },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }
