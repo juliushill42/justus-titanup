@@ -79,7 +79,7 @@ export default function LegalBriefEngine({ api }) {
       }
     } catch { /* fallback below */ }
 
-    // Sovereign offline generation
+    // Offline template fallback; this is not legal research or citation verification
     const ts    = new Date().toLocaleString("en-US", { timeZoneName: "short" });
     const label = BRIEF_TYPES.find(b => b.id === form.type)?.label || "AFFIDAVIT";
 
@@ -213,7 +213,7 @@ ${form.name}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs text-green-400">
               <CheckCircle className="w-3.5 h-3.5" />
-              Document generated
+              Draft generated — unverified template
             </div>
             <div className="flex gap-2">
               <button onClick={copyDoc}
@@ -234,7 +234,7 @@ ${form.name}
           </pre>
 
           <p className="text-[10px] text-white/20 text-center">
-            DRAFT ONLY — This document does not constitute legal advice. Consult a licensed attorney before filing.
+            UNVERIFIED DRAFT TEMPLATE — No legal research or citation validation was performed. Verify every authority, rule, deadline, and jurisdiction before relying on or filing this document.
           </p>
         </div>
       )}
