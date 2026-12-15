@@ -64,8 +64,21 @@ export default function JustUs() {
   const bottomRef = useRef(null);
 
   useEffect(() => {
+    let active = true;
     const token = localStorage.getItem("justus_token");
-    if (token) setAuthed(true);
+    if (!token) return;
+    fetch(`${API}/auth/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    }).then(async res => {
+      if (!res.ok) throw new Error("Session expired");
+      const user = await res.json();
+      if (active && user?.email) setAuthed(true);
+      else throw new Error("Invalid session");
+    }).catch(() => {
+      localStorage.removeItem("justus_token");
+      if (active) setAuthed(false);
+    });
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
@@ -95,14 +108,9 @@ export default function JustUs() {
       const data = await res.json();
       if (data.token) localStorage.setItem("justus_token", data.token);
       setAuthed(true);
-    } catch {
-      // Graceful fallback — allow entry if fields are populated
-      if (authForm.email && authForm.password) {
-        localStorage.setItem("justus_token", "local_session");
-        setAuthed(true);
-      } else {
-        setAuthErr("Enter email and password to continue.");
-      }
+    } catch (error) {
+      localStorage.removeItem("justus_token");
+      setAuthErr(error instanceof Error ? error.message : "Authentication service unavailable. Access denied.");
     } finally {
       setAuthLoading(false);
     }
