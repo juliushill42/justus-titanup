@@ -65,7 +65,8 @@ export default function JustUs() {
 
   useEffect(() => {
     const token = localStorage.getItem("justus_token");
-    if (token) setAuthed(true);
+    if (token && token !== "local_session") setAuthed(true);
+    else localStorage.removeItem("justus_token");
   }, []);
 
   useEffect(() => {
